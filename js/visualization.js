@@ -5,8 +5,10 @@ function draw([a,b,c,d,x,y],t=1){
   if(!w||!h)return
   const X=w/2,Y=h/2
   const map=(i,j)=>[a*i+b*j,c*i+d*j], image=map(x,y)
-  scale=Math.min(w/(2*Math.max(4,Math.abs(x)+1,Math.abs(image[0])+1,Math.abs(a)+Math.abs(b)+1)),
-                 h/(2*Math.max(4,Math.abs(y)+1,Math.abs(image[1])+1,Math.abs(c)+Math.abs(d)+1)))*zoomFactor
+  const [fa,fb,fc,fd]=state.map(Number), [fx,fy]=result.v.map(Number)
+  const radius=isRotation()?Math.hypot(x,y):0
+  scale=drag?drag.scale:Math.min(w/(2*Math.max(4,Math.abs(x)+1,radius+1,Math.abs(fx)+1,Math.abs(fa)+Math.abs(fb)+1)),
+                 h/(2*Math.max(4,Math.abs(y)+1,radius+1,Math.abs(fy)+1,Math.abs(fc)+Math.abs(fd)+1)))*zoomFactor
   const pos=([u,v])=>[X+scale*u,Y-scale*v]
   let content=''
   const line=(p,q,color,width=1,extra='')=>{

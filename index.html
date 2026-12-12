@@ -33,9 +33,11 @@
 <div class="chart">
 <svg id="plot" role="img" aria-label="二维线性变换 Linear transformation"></svg>
 <div class="legend"><span>v</span><span id="target">Av</span></div>
-<div id="zoom"></div>
+<div id="zoom"><button id="minus" aria-label="缩小 Zoom out">−</button><button id="fit" aria-label="适配 Fit">⊙</button><button id="plus" aria-label="放大 Zoom in">+</button></div>
 </div>
-<div class="controls" id="controls">Transformation · 线性变换</div>
+<div class="controls" id="controls"><button id="play" aria-label="播放 Play">▶</button><button id="restart" aria-label="重播 Replay">↺</button>
+<input id="time" type="range" min="0" max="1000" value="1000" aria-label="动画进度 Timeline">
+<output id="percent">100%</output><select id="speed" aria-label="速度 Speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></div>
 </section>
 <section class="panel results">
 <div class="row"><h2>Results <small>结果</small></h2><div id="format"></div></div>
@@ -43,12 +45,12 @@
 </section>
 </div>
 <section id="lesson" class="panel"><h2>Transformation <small>线性变换</small></h2><p>矩阵的两列分别是两个标准基向量变换后的坐标。<br>The columns of A are the images of the standard basis vectors.</p></section>
-<footer>LINEAR ALGEBRA VISUAL LAB <span id="version">V0.1</span></footer>
+<footer>LINEAR ALGEBRA VISUAL LAB <span id="version">V0.2</span></footer>
 </main>
 <dialog id="guide"><form method="dialog"><button class="close" aria-label="关闭 Close">×</button></form>
 <h2>Quick guide <small>使用指南</small></h2>
 <p>在左侧编辑矩阵与向量，例如输入 1/2 或 0.5。金色箭头表示输入，墨绿色表示输出。</p>
 <p>Edit the matrix and vector. Gold shows the input and green shows the output.</p>
 </dialog>
-<script src="js/math.js"></script><script src="js/visualization.js"></script><script src="js/app.js"></script>
+<script src="js/math.js"></script><script src="js/visualization.js"></script><script src="js/animation.js"></script><script src="js/app.js"></script>
 </body></html>

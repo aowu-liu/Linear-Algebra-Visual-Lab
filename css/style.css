@@ -84,3 +84,15 @@ h1{font-size:23px}
 .inputs,.results,#lesson{padding:17px}
 .fields{max-width:225px}#V{max-width:120px}
 }
+nav button{display:flex;align-items:center;justify-content:center;gap:6px;background:#fffefa;font-size:14px;padding:9px 11px;flex:auto}
+nav small{margin:0;font:15px var(--serif)}
+nav [aria-pressed=true],#play{background:var(--ink);color:white;border-color:var(--ink)}
+nav [aria-pressed=true] small{color:#eee8d5}
+#time{flex:1;width:60px;margin:0;cursor:pointer}
+#percent{width:44px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+#play,#restart{border-radius:50%;width:40px;height:40px;padding:0;font-size:17px}
+#restart{font-size:21px;background:transparent;border:0;width:27px}
+#speed{padding:6px;font-size:14px}
+@media(max-width:1170px){nav{display:grid;grid-template-columns:repeat(4,1fr)}}
+@media(max-width:620px){nav small{display:none}nav button{padding:7px 2px;font-size:12px;gap:2px}nav{gap:4px;margin:12px 0}.controls{gap:7px;padding:10px}}
+@media(pointer:coarse){#zoom button,#restart{width:42px;height:42px}#layers label{min-height:42px}#time{height:40px}}
