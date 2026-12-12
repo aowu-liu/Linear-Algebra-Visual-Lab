@@ -24,7 +24,11 @@ const MathLab = (() => {
   }
   function solve([a,b,c,d,x,y]){
     const v=[a.mul(x).add(b.mul(y)),c.mul(x).add(d.mul(y))]
-    return {v}
+    const det=a.mul(d).add(b.mul(c).neg())
+    const rank=det.n?2:[a,b,c,d].some(q=>q.n)?1:0
+    const inverse=rank===2?[d,b.neg(),c.neg(),a].map(q=>q.div(det)):null
+    const area=det.n<0n?det.neg():det
+    return {v,det,rank,inverse,area}
   }
   return {parse,solve}
 })()

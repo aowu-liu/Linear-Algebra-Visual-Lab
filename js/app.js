@@ -18,8 +18,33 @@ function render(){
   $('target').textContent=t===1?'Av':'Aₜv'
   draw(currentMatrix(),t)
 }
+let decimal=false
+function fmt(q){
+  if(!decimal||q.d===1n)return String(q)
+  const str=String(+Number(q).toPrecision(6))
+  return (str.includes('e')||String(MathLab.parse(str))!==String(q)?'≈':'')+str
+}
+function matrix(arr){
+  const items=arr.map(fmt)
+  const size=items.some(s=>s.length>5)?' compact':''
+  return '<div class="bracket output'+size+(items.length===2?' column':'')+'">'+items.map(s=>'<span>'+s+'</span>').join('')+'</div>'
+}
 function showResults(){
-  $('metrics').innerHTML='<div class="metric"><label>Av <small>变换结果</small></label><div class="value">('+result.v.join(', ')+')</div></div>'
+  const {det,rank,inverse,v,area}=result
+  function metric(en,cn,body){
+    return '<div class="metric"><label>'+en+' <small>'+cn+'</small></label><div class="value">'+body+'</div></div>'
+  }
+  $('metrics').innerHTML=
+    metric('Determinant','行列式',fmt(det)+' <span class="badge '+(inverse?'':'warn')+'">'+(inverse?'可逆 · Invertible':'不可逆 · Singular')+'</span>')+
+    metric('Rank','秩',rank+' <small>'+['点 · Point','直线 · Line','平面 · Plane'][rank]+'</small>')+
+    metric('Inverse <i>A⁻¹</i>','逆矩阵',inverse?matrix(inverse):'<small>不存在 · No inverse</small>')+
+    metric('<i>Av</i>','变换向量',matrix(v))
+}
+$('format').onclick=()=>{
+  decimal=!decimal
+  $('format').textContent=decimal?'0.5 ⇄':'1/2 ⇄'
+  $('format').setAttribute('aria-pressed',decimal)
+  showResults()
 }
 function update(keepTime=false){
   stop()
