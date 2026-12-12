@@ -4,7 +4,7 @@ function draw([a,b,c,d,x,y],t=1){
   const w=plot.clientWidth,h=plot.clientHeight
   if(!w||!h)return
   const X=w/2,Y=h/2
-  const map=(i,j)=>[a*i+b*j,c*i+d*j], image=map(x,y)
+  const map=(i,j)=>[a*i+b*j,c*i+d*j], image=t===1?result.v.map(Number):map(x,y)
   const [fa,fb,fc,fd]=state.map(Number), [fx,fy]=result.v.map(Number)
   const radius=isRotation()?Math.hypot(x,y):0
   scale=drag?drag.scale:Math.min(w/(2*Math.max(4,Math.abs(x)+1,radius+1,Math.abs(fx)+1,Math.abs(fa)+Math.abs(fb)+1)),
@@ -36,6 +36,17 @@ function draw([a,b,c,d,x,y],t=1){
   const axes='#556d63'
   line([-X/scale,0],[X/scale,0],axes,1.4)
   line([0,-Y/scale],[0,Y/scale],axes,1.4)
+  // Draw the image subspace on top of the axes, including axis-aligned projections.
+  const collapsed=t===1?result.rank<2:a*d-b*c===0
+  const point=collapsed&&!a&&!b&&!c&&!d
+  if(collapsed&&!point){
+    const [u,v]=a||c?[a,c]:[b,d]
+    const k=Math.hypot(w,h)/Math.hypot(u,v)/scale
+    line([-k*u,-k*v],[k*u,k*v],'#19805d',5,'opacity=".75"')
+  }
+  const info=document.getElementById('frameInfo')
+  const extreme=scale<3||[a,b,c,d,x,y,...image].some(n=>n&&Math.abs(n)*scale<.5)
+  info.textContent=[t<1?'当前帧 · Aₜ':'',collapsed?(point?'原点 · Origin':'直线 · Line'):'',extreme?'图形精度有限 · Limited scale':''].filter(Boolean).join('  /  ')
   const tick=step*Math.max(1,Math.ceil((step>1?70:32)/(step*scale)))
   for(let i=-n;i<=n;i++)if(i){
     const k=i*tick,txt=String(+k.toPrecision(4))
@@ -58,5 +69,6 @@ function draw([a,b,c,d,x,y],t=1){
   arrow(image,'#083e30',4.2,t===1?'Av':'Aₜv',-10)
   arrow([x,y],'#ad6c1d',3.3,'v',20)
   content+='<circle cx="'+X+'" cy="'+Y+'" r="4" fill="#143d32"/><circle id="handle" cx="'+pos([x,y])[0]+'" cy="'+pos([x,y])[1]+'" r="17" fill="transparent" style="cursor:grab;touch-action:none"/>'
+  if(point||(!image[0]&&!image[1]))content+='<circle cx="'+X+'" cy="'+Y+'" r="8" fill="#1c7655" stroke="#fffefa" stroke-width="2"/>'
   plot.innerHTML=content
 }

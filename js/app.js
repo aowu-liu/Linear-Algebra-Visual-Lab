@@ -59,7 +59,7 @@ function update(keepTime=false){
   state=next;result=MathLab.solve(state)
   if(!keepTime)t=1
   Array.from($('presets').children).forEach((b,i)=>b.setAttribute('aria-pressed',state.slice(0,4).join(',')===examples[i][2].join(',')))
-  showResults();render()
+  showResults();explain();render()
 }
 function load(values){values.forEach((v,i)=>inputs[i].value=v);zoomFactor=1;update()}
 $('reset').onclick=()=>{grid.checked=unit.checked=basis.checked=true;load(start)}
