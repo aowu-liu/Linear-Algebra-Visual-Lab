@@ -114,3 +114,28 @@ nav [aria-pressed=true] small{color:#eee8d5}
 details{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;overflow-wrap:anywhere}
 summary{cursor:pointer;font-size:14px}
 #lesson{overflow-wrap:anywhere}
+.shape{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:17px 0;color:var(--muted);font-size:14px}
+.shape select,#focusRow{margin-left:6px;color:var(--ink);font-weight:600}
+#mapping{font:18px var(--serif);color:var(--ink)}
+#plane{margin-left:auto}
+body:not(.general) #plane,.general #layers,.general #presets,.general .center,.general .axes{display:none}
+.scroll{overflow:auto;max-width:100%;max-height:410px;padding:4px;margin:-4px}
+.general .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.general .results{grid-column:auto}
+.general #metrics{display:block}
+.general #A,.general .output,.general #V{grid-template-columns:repeat(var(--cols,1),minmax(64px,auto));width:max-content;max-width:none}
+.general #A input,.general #V input{width:76px}
+.general .vector{max-height:215px;overflow:auto;align-items:flex-start;padding:5px 4px}
+.general .output span{max-width:190px;padding:3px 6px}
+.general .output{font-size:19px;gap:5px}
+.general .compact{font-size:15px}
+.general .metric{padding:10px 0}
+.general .metric:nth-child(4) .output{gap:1px}
+.general .metric:nth-child(4) .scroll{max-height:230px}
+.general .fields input.activeRow,.general .activeRow{color:var(--ink);background:#dceee2;border-color:#559370;border-radius:5px}
+#work{border-top:1px solid var(--line);padding-top:16px}
+#work .row{margin-bottom:12px;font-size:14px}
+#nextRow{font-size:13px;padding:6px}
+#dot{max-height:200px;overflow:auto}
+@media(max-width:800px){.general .lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shape{gap:8px;font-size:13px}.shape select{padding:6px;margin-left:1px}#mapping{font-size:15px}#plane{padding:6px}}

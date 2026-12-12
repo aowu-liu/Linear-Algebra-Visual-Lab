@@ -1,5 +1,5 @@
 const prefix='linear-lab-'+self.registration.scope+'-'
-const cacheName=prefix+'1.0.0'
+const cacheName=prefix+'1.1.0'
 const shell=['index.html','css/style.css','js/app.js','js/animation.js','js/explanations.js','js/math.js','js/visualization.js','js/offline.js','manifest.webmanifest','assets/icon-192.png','assets/icon-512.png','assets/icon-180.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName)

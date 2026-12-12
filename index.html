@@ -17,15 +17,25 @@
 <div id="status">本地运行 · Local</div><button id="help" aria-label="使用帮助 Help">?</button>
 </div></header>
 <main class="wrap">
+<div class="shape">
+<label>行 Rows <select id="rows"></select></label><span>×</span>
+<label>列 Columns <select id="cols"></select></label>
+<output id="mapping"></output>
+<button id="plane">二维网格 · 2×2</button>
+</div>
 <nav id="presets" aria-label="示例 Presets"></nav>
 <div class="lab">
 <section class="panel inputs">
 <div class="row"><h2>Inputs <small>输入</small></h2><button id="reset" title="重置 Reset" aria-label="重置 Reset">↺</button></div>
 <label>Matrix <i>A</i> <small>矩阵</small></label>
-<div class="bracket fields" id="A"></div>
+<div class="scroll"><div class="bracket fields" id="A"></div></div>
 <label>Vector <i>v</i> <small>向量</small></label>
 <div class="vector"><div class="bracket fields" id="V"></div><div class="axes">x<br>y</div></div>
 <p id="hint" aria-live="polite"></p>
+<div id="work" hidden>
+<div class="row"><label>点积 · Row <select id="focusRow"></select></label><button id="nextRow">下一行 · Next</button></div>
+<div class="formula" id="dot"></div>
+</div>
 <div id="layers">
 <label><input type="checkbox" id="grid" checked> 原网格 <small>Original grid</small></label>
 <label><input type="checkbox" id="basis" checked> 基向量 <small>Basis vectors</small></label>
@@ -48,10 +58,12 @@
 </section>
 </div>
 <section id="lesson" class="panel"><h2>Transformation <small>线性变换</small></h2><p>矩阵的两列分别是两个标准基向量变换后的坐标。<br>The columns of A are the images of the standard basis vectors.</p></section>
-<footer>LINEAR ALGEBRA VISUAL LAB <span id="version">V1.0</span></footer>
+<footer>LINEAR ALGEBRA VISUAL LAB <span id="version">V1.1</span></footer>
 </main>
 <dialog id="guide"><form method="dialog"><button class="close" aria-label="关闭 Close">×</button></form>
 <h2>Quick guide <small>使用指南</small></h2>
+<p>行数决定输出维度，列数决定输入维度。可分别选择 1–20。选中矩阵中的数字查看该行点积。二维网格与动画仅用于 2×2。</p>
+<p>Rows set the output dimension and columns set the input dimension (1–20). Select a matrix cell to inspect its row product. The grid and animation apply to 2×2 only.</p>
 <p>在左侧编辑矩阵与向量，例如输入 1/2 或 0.5。金色箭头表示输入，墨绿色表示输出。</p>
 <p>Edit the matrix and vector. Gold shows the input and green shows the output.</p>
 <p>选择示例自动演示，拖动进度条逐帧观察。结果栏始终显示最终矩阵 A 的计算结果。拖动金色箭头可改变输入向量（步长 0.1）。</p>

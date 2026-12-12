@@ -22,13 +22,41 @@ const MathLab = (() => {
     const [i,f='']=s.split('.')
     return new Q(BigInt(i+f),10n**BigInt(f.length))
   }
-  function solve([a,b,c,d,x,y]){
-    const v=[a.mul(x).add(b.mul(y)),c.mul(x).add(d.mul(y))]
-    const det=a.mul(d).add(b.mul(c).neg())
-    const rank=det.n?2:[a,b,c,d].some(q=>q.n)?1:0
-    const inverse=rank===2?[d,b.neg(),c.neg(),a].map(q=>q.div(det)):null
-    const area=det.n<0n?det.neg():det
-    return {v,det,rank,inverse,area}
+  // Row-major matrix entries followed by the input column vector.
+  function solve(values,rows=2,cols=2){
+    if(!Number.isSafeInteger(rows)||!Number.isSafeInteger(cols)||rows<1||cols<1||
+       values.length!==rows*cols+cols)throw RangeError('Matrix shape mismatch')
+    const square=rows===cols,zero=parse(0),one=parse(1)
+    const x=values.slice(rows*cols)
+    const A=Array.from({length:rows},(_,i)=>values.slice(i*cols,(i+1)*cols))
+    const v=A.map(row=>row.reduce((sum,q,j)=>sum.add(q.mul(x[j])),zero))
+    // Reduce [A | I] for square matrices. Track signed pivot products before normalizing.
+    if(square)A.forEach((row,i)=>row.push(...row.map((_,j)=>i===j?one:zero)))
+    let rank=0,det=square?one:null
+    for(let j=0;j<cols&&rank<rows;j++){
+      let i=rank
+      while(i<rows&&!A[i][j].n)i++
+      if(i===rows)continue
+      if(i!==rank){
+        const tmp=A[i];A[i]=A[rank];A[rank]=tmp
+        if(square)det=det.neg()
+      }
+      const pivot=A[rank][j]
+      if(square)det=det.mul(pivot)
+      const basis=A[rank]=A[rank].map(q=>q.div(pivot))
+      for(let r=0;r<rows;r++){
+        if(r===rank||!A[r][j].n)continue
+        const factor=A[r][j].neg()
+        for(let k=j;k<basis.length;k++){
+          if(basis[k].n)A[r][k]=A[r][k].add(factor.mul(basis[k]))
+        }
+      }
+      rank++
+    }
+    if(square&&rank<rows)det=zero
+    const inverse=square&&rank===rows?A.flatMap(row=>row.slice(cols)):null
+    const area=square&&rows===2?(det.n<0n?det.neg():det):null
+    return {v,det,rank,inverse,area,rref:A.flatMap(row=>row.slice(0,cols))}
   }
   return {parse,solve}
 })()

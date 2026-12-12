@@ -7,3 +7,8 @@
 - **Safari** — 本机从文件打开，目视确认初始图形、矩阵和结果正常。另用系统 WebKit 检查初始状态和奇异矩阵。 / Local visual check in Safari, initial and singular states checked in WebKit.
 - **离线 / Offline** — PASS in Chrome. 临时回环地址缓存，关闭网页与服务，模拟断网，新开页面运行奇异示例并刷新。 / Reopened, ran Singular and reloaded with the local server stopped and context offline.
 - **待验证 / Pending** — 未发布。HTTPS 部署与实际 iPad 主屏幕离线重开尚未执行。 / HTTPS hosting and physical iPad installation are pending.
+
+## V1.1 · Mac / Chrome
+- 1,081 cases over all 400 shapes from 1×1 to 20×20. Starting with known RREFs, the Python test applies reversible row operations, tracks changes in determinants and verifies exact row products, ranks and both inverse products. / 用已知行最简形构造矩阵并验证计算。
+- 1,513 original 2×2 cases retained. / 保留原有二维验证。
+- Chrome tests include 3×2, 3×3, 3×4, 1×1 and 20×20, fraction inputs, shape changes, retained values and offline reload. / 检查切换尺寸、保留输入和离线重开。

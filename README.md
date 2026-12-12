@@ -1,9 +1,9 @@
 # Linear Algebra Visual Lab
 ## 线性代数可视化实验室
 
-**What does a matrix do to the plane?** Drag a vector, change a matrix, and watch a square stretch, turn, or collapse into a line. Explore eight transformations with exact fractions and explanations in Chinese and English.
+**Explore matrices from 1×1 to 20×20.** Choose rows and columns independently, inspect row products and see the reduced row echelon form. For 2×2 matrices, try the animated grid. Drag a vector, change a matrix, and watch a square stretch, turn, or collapse into a line. Explore eight transformations with exact fractions and explanations in Chinese and English.
 
-修改一个数字，观察整个平面如何变化。拖动金色向量，用进度条逐帧观察变换，再展开计算步骤，理解行列式、秩与可逆性的关系。
+行、列可分别选择 1–20，支持逐行点积与行最简形。选择 2×2，观察整个平面如何变化。拖动金色向量，用进度条逐帧观察变换，再展开计算步骤，理解行列式、秩与可逆性的关系。
 
 [下载源码 · Download ZIP](https://github.com/aowu-liu/Linear-Algebra-Visual-Lab/archive/refs/heads/main.zip) · [验证记录 · Tests](TESTS.md) · [版本记录 · Changelog](CHANGELOG.md)
 
@@ -21,6 +21,16 @@
 ## 开始使用 / Start
 Mac 上双击 index.html，在 Chrome 或 Safari 打开。请保留同目录的 css、js 和 assets，所有计算都在本机完成。无需安装 Python 或 Node 即可使用。
 Open index.html in Safari or Chrome. Keep the folders together. No installation or network connection is needed on Mac.
+
+## 自选矩阵尺寸 / Matrix dimensions
+
+![3×4 矩阵、逐行点积与行最简形 · Row products and RREF](docs/matrix-3x4.png)
+
+分别选择 1–20 行和 1–20 列。m×n 矩阵将 n 维输入变成 m 维输出。尺寸改变时保留已有数字，新位置按主对角线为 1、其他为 0 补齐，新向量分量为 0。刷新页面后恢复默认值。
+Choose 1–20 rows and columns independently. Resizing retains existing entries until reload. New entries follow the identity pattern, and new vector components default to zero.
+
+2×2 使用网格动画，展开计算步骤可看 RREF。其他尺寸可选择任一行查看点积、秩、零空间维数和行最简形。仅方阵计算行列式，仅满秩方阵有双侧逆。
+The animated grid is for 2×2. For other shapes, inspect each row product, rank, nullity and RREF. Determinants require square matrices and two-sided inverses require full-rank square matrices.
 
 ## 三个小实验 / Three experiments
 1. 初始向量为 (1, 2)ᵀ。将矩阵第一项从 2 改成 3，观察输出从 (4, 2)ᵀ 变为 (5, 2)ᵀ。试着拖动金色箭头。 / Change the first entry from 2 to 3. Only the first output coordinate changes. Drag the gold tip to edit the input.
@@ -43,4 +53,4 @@ Hosting is pending. Serve the unzipped web bundle over HTTPS. In Safari use Shar
 - sw.js 缓存资源，部署新版本时同步更新资源清单和版本号。 / Bump the cache version and maintain the asset list on release.
 
 ## 验证 / Verification
-在项目目录运行 `python3 tests/verify_math.py`，需要 Python 3 和 Node.js。浏览器自动化另需 Playwright 与 Chrome，运行 `node tests/browser.cjs`。 / Run from the project root. Math tests need Python 3 and Node.js. Browser tests additionally require Playwright and Chrome.
+在项目目录运行 `python3 tests/verify_math.py` 和 `python3 tests/verify_shapes.py`，需要 Python 3 和 Node.js。浏览器自动化另需 Playwright 与 Chrome，运行 `node tests/browser.cjs`。 / Run from the project root. Math tests need Python 3 and Node.js. Browser tests additionally require Playwright and Chrome.
