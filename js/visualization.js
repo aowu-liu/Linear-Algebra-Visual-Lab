@@ -18,7 +18,9 @@ function draw([a,b,c,d,x,y],t=1){
     const [u,v]=pos(p)
     content+='<text x="'+(u+dx)+'" y="'+(v+dy)+'" fill="'+color+'" font-size="'+size+'" font-family="Georgia,serif" style="paint-order:stroke;stroke:#fffef9;stroke-width:3px">'+str+'</text>'
   }
-  const step=scale>=23?1:Math.pow(10,Math.ceil(Math.log10(23/scale)))
+  // Coarsen both grids by the same 1, 2, 5 sequence when zoomed out.
+  const base=Math.max(1,10**Math.floor(Math.log10(14/scale)))
+  const step=base*[1,2,5,10].find(k=>base*k*scale>=13.99)
   const n=Math.min(45,Math.ceil(Math.max(w,h)/scale/step)+3)
   if(grid.checked)for(let i=-n;i<=n;i++){
     line([i*step,-n*step],[i*step,n*step],'#dedfd9')
@@ -28,10 +30,10 @@ function draw([a,b,c,d,x,y],t=1){
     content+='<polygon points="'+[[0,0],[1,0],[1,1],[0,1]].map(pos).join(' ')+'" fill="#b59a6215" stroke="#b59a62" stroke-dasharray="4 4"/>'
     content+='<polygon points="'+[[0,0],map(1,0),map(1,1),map(0,1)].map(pos).join(' ')+'" fill="#5aaf8645" stroke="#388566" stroke-width="2"/>'
   }
-  const m=Math.max(9,n)
-  for(let i=-m;i<=m;i++){
-    line(map(i,-m),map(i,m),'#21775670',1.25)
-    line(map(-m,i),map(m,i),'#21775670',1.25)
+  const m=Math.max(9,n)*step
+  for(let i=-n;i<=n;i++){
+    line(map(i*step,-m),map(i*step,m),'#21775670',1.25)
+    line(map(-m,i*step),map(m,i*step),'#21775670',1.25)
   }
   const axes='#556d63'
   line([-X/scale,0],[X/scale,0],axes,1.4)
@@ -60,7 +62,7 @@ function draw([a,b,c,d,x,y],t=1){
     if(L<1)return
     const angle=Math.atan2(v-Y,u-X)*180/Math.PI
     content+='<g transform="translate('+X+' '+Y+') rotate('+angle+')" fill="'+color+'"><path d="M0 0H'+Math.max(0,L-width*2)+'" stroke="'+color+'" stroke-width="'+width+'"/><path transform="translate('+L+' 0) scale('+Math.min(width,L/4)+')" d="M0 0L-4 -1.6L-3 0L-4 1.6Z"/></g>'
-    label(p,name,color,u>X+5?6:-22,side, width>3?20:15)
+    label(p,name,color,u>w-35?-30:u>X+5?6:-22,v<29?22:v>h-24?-12:side, width>3?20:15)
   }
   if(basis.checked){
     arrow(map(1,0),'#398267',2.5,'a₁',-9)

@@ -1,5 +1,10 @@
-- V0.1 — 改动矩阵与向量，看箭头如何移动。HTML 负责页面，CSS 管样式，JavaScript 连接输入和 SVG 图形。
-- V0.2 — 点旋转、拖进度条、拖动金色箭头。浏览器每一帧根据时间重新绘制网格。
-- V0.3 — 试试输入 1/3，再按 1/2 ⇄。计算用整数分子和分母，显示小数时才近似。
-- V0.4 — 点奇异并展开计算步骤，观察矩阵的列如何决定输出空间。讲解文字随当前输入实时生成。
-- V0.5 — Mac 断网后双击 index.html。联网部署后，Service Worker 把页面和依赖一起保存到浏览器缓存。
+# Changelog · 版本记录
+
+| Version | Milestone | 功能 |
+| --- | --- | --- |
+| V1.0 | Independent verification and browser tests | 独立数学验证、跨屏幕与断网测试 |
+| V0.5 | Offline web app, local icons and caching | 离线缓存与主屏幕图标 |
+| V0.4 | Bilingual insights and worked calculations | 双语讲解与计算步骤 |
+| V0.3 | Determinant, rank, inverse and exact fractions | 行列式、秩、逆矩阵与分数显示 |
+| V0.2 | Animation, eight presets and draggable vectors | 动画、八组示例与向量拖动 |
+| V0.1 | Interactive matrix and grid | 矩阵输入与实时网格 |

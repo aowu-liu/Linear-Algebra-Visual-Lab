@@ -1,9 +1,8 @@
-# Linear Algebra Visual Lab
-目标：二维精确矩阵计算、双语教学、网格动画、Mac 本地运行、iPad PWA 和独立验证。
-每阶段的 ZIP 存在 ../Lab-Releases。解压后打开 index.html。
-待办：输入与图形 → 动画 → 精确计算 → 教学 → 离线 → 验证。未经确认不发布。
-V0.1 · 改动矩阵与向量，看箭头如何移动。HTML 负责页面，CSS 管样式，JavaScript 连接输入和 SVG 图形。
-V0.2 · 点旋转、拖进度条、拖动金色箭头。浏览器每一帧根据时间重新绘制网格。
-V0.3 · 试试输入 1/3，再按 1/2 ⇄。计算用整数分子和分母，显示小数时才近似。
-V0.4 · 点奇异并展开计算步骤，观察矩阵的列如何决定输出空间。讲解文字随当前输入实时生成。
-V0.5 · Mac 断网后双击 index.html。联网部署后，Service Worker 把页面和依赖一起保存到浏览器缓存。
+# Project status · 项目进度
+
+V1.0 · 本地版已完成。浏览器交互与独立数学验证见 [TESTS.md](TESTS.md)。早期版本保存在 Git 提交记录中。
+The local application is complete. The Git history preserves snapshots from V0.1 through V1.0.
+
+## Pending · 待验证
+
+- HTTPS 托管与 iPad 真机离线启动。 / Hosted deployment and offline launch on a physical iPad.

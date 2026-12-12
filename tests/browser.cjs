@@ -1,0 +1,98 @@
+// Run from the project root with Playwright available on NODE_PATH.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const http=require('node:http')
+const {pathToFileURL}=require('node:url')
+const types={js:'text/javascript',html:'text/html',png:'image/png',css:'text/css',webmanifest:'application/manifest+json'}
+const server=http.createServer((req,res)=>{
+  const file=req.url.replace(/^\/lab\//,'')||'index.html'
+  if(!/^[\w/-]+\.(html|webmanifest|js|css|png)$/.test(file)||!fs.existsSync(file)){res.writeHead(404);return res.end()}
+  res.setHeader('Content-Type',types[file.split('.').pop()])
+  res.end(fs.readFileSync(file))
+})
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome'})
+const errors=[]
+try{
+const context=await browser.newContext({hasTouch:true})
+const open=async url=>{
+ const p=await context.newPage()
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ await p.goto(url)
+ return p
+}
+const p=await open(pathToFileURL(process.cwd()+'/index.html').href)
+const text=id=>p.locator('#'+id).innerText()
+const click=id=>p.locator('#'+id).click()
+const setTime=n=>p.locator('#time').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))},n)
+const select=i=>p.locator('nav button').nth(i).click()
+const output=()=>p.locator('.column span').allTextContents()
+assert.deepEqual(await output(),['4','2'])
+for(const width of [1340,1180,1081,1024,820,801,768,600,390,320]){
+ await p.setViewportSize({width,height:900})
+ await p.waitForTimeout(90)
+ const overflow=await p.evaluate(()=>[...document.querySelectorAll('body,.controls,.panel,.metric,.row')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.className||e.tagName))
+ assert.deepEqual(overflow,[],String(width)+' overflow '+overflow)
+ if(process.env.SHOTS && [1340,820,768,390].includes(width))await p.screenshot({path:process.env.SHOTS+'/lab'+width+'.png',fullPage:true})
+}
+await p.setViewportSize({width:1300,height:920})
+await p.fill('#A input:first-child','1/0')
+assert.match(await text('hint'),/Zero/)
+assert.deepEqual(await output(),['4','2'])
+await p.fill('#A input:first-child','1/3')
+assert.deepEqual(await output(),['7/3','2'])
+await click('format')
+assert.match(await text('metrics'),/≈2.33333/)
+await click('format')
+await click('reset')
+const target=await p.locator('#handle').boundingBox()
+await p.mouse.move(target.x+17,target.y+17)
+await p.mouse.down()
+await p.mouse.move(target.x+61,target.y+17,{steps:8})
+await p.mouse.up()
+assert.notEqual(await p.locator('#V input').first().inputValue(),'1')
+await click('reset')
+await click('minus');await click('plus');await click('fit')
+await click('grid');await click('unit');await click('basis')
+await click('reset')
+for(let i=0;i<8;i++){
+ await select(i)
+ await setTime(500)
+ const [a,b,c,d]=await p.evaluate(()=>currentMatrix())
+ if(i===2)assert.ok(Math.abs(a*d-b*c-1)<1e-10&&Math.abs(b+Math.SQRT1_2)<1e-10)
+ if(i===3){assert.match(await text('frameInfo'),/Line/);assert.match(await text('metrics'),/Invertible/)}
+ await setTime(1000)
+ assert.equal(await p.evaluate(()=>result.rank),i<5?2:i===7?0:1)
+ if(i===7)assert.match(await text('frameInfo'),/Origin/)
+ if(i===6&&process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/singular.png',fullPage:true})
+}
+await click('restart');await p.waitForTimeout(150);await click('play')
+assert.ok(await p.evaluate(()=>t>0&&t<1&&!frame))
+await p.selectOption('#speed','2')
+await click('play')
+await p.waitForFunction(()=>t===1&&frame===0)
+await p.locator('summary').click()
+assert.match(await text('lesson'),/Division by zero/)
+await p.locator('#help').tap()
+await p.locator('.close').tap()
+console.log('PASS file, UI, 8 examples, playback, dragging, 10 widths')
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+const url='http://127.0.0.1:'+server.address().port+'/lab/'
+const online=await open(url)
+await online.waitForFunction(()=>document.getElementById('status').innerText.includes('Offline ready'),null,{timeout:12000})
+await online.close()
+await new Promise(resolve=>server.close(resolve))
+await context.setOffline(true)
+const offline=await open(url+'index.html')
+await offline.waitForFunction(()=>document.getElementById('status').innerText.includes('Offline ready'))
+await offline.locator('nav button').nth(6).tap()
+await offline.waitForFunction(()=>t===1&&!frame)
+assert.match(await offline.innerText('#metrics'),/Singular/)
+await offline.reload()
+assert.match(await offline.innerText('#metrics'),/Invertible/)
+assert.deepEqual(errors,[])
+console.log('PASS offline reopen and reload, no page errors')
+}finally{server.close();await browser.close()}
+})()
